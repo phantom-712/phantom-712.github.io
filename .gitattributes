@@ -1,0 +1,4 @@
+* text=auto
+*.pdf binary
+*.glb binary
+*.wasm binary
