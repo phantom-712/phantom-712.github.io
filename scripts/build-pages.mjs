@@ -3,7 +3,8 @@ import { rmSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-const result = spawnSync(process.execPath, ["node_modules/next/dist/bin/next", "build"], {
+// Use webpack for consistent next/font bundling on the GitHub Linux runner.
+const result = spawnSync(process.execPath, ["node_modules/next/dist/bin/next", "build", "--webpack"], {
   cwd: root,
   stdio: "inherit",
   env: {
