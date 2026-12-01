@@ -1,6 +1,7 @@
 "use client";
 
 import { PROFILE } from "../lib/data";
+import ContactPlayground from "./ContactPlayground";
 
 import React, { useRef, useState } from "react";
 import gsap from "gsap";
@@ -195,7 +196,7 @@ export default function ContactSection({ animate = true }: ContactSectionProps) 
     >
       {/* ── Contact content layer ─────────────────────────────────────────── */}
       <div
-        className="container"
+        className="container contact-layout"
         style={{ position: "relative", zIndex: 1, width: "100%" }}
       >
         <div className="contact-inner">
@@ -273,6 +274,7 @@ export default function ContactSection({ animate = true }: ContactSectionProps) 
             </a>
           </div>
         </div>
+        <ContactPlayground />
       </div>
 
       {/* Retained failure-contract surface; every current mode keeps it hidden. */}

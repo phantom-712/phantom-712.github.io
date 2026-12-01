@@ -3,6 +3,7 @@ import Script from "next/script";
 import { preload } from "react-dom";
 import { Plus_Jakarta_Sans, JetBrains_Mono, Instrument_Serif } from "next/font/google";
 import SmoothScroll from "../components/SmoothScroll";
+import PortfolioGlowCursor from "../components/PortfolioGlowCursor";
 import MemProbe from "../components/MemProbe";
 import { PROFILE } from "../lib/data";
 
@@ -130,6 +131,7 @@ if (!location.hash) window.scrollTo(0, 0);`}
           }}
         />
         <SmoothScroll>{children}</SmoothScroll>
+        <PortfolioGlowCursor />
         {/* Temporary OOM-investigation HUD — renders nothing without ?memprobe */}
         <MemProbe />
 

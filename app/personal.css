@@ -11,6 +11,30 @@
   --edge-top: rgba(237,169,93,.2);
 }
 body { background: var(--surface-0); }
+.glow-cursor.portfolio-glow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: var(--z-cursor); pointer-events: none; mix-blend-mode: screen; }
+.contact-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(32px, 6vw, 92px); }
+.contact-layout .contact-inner { width: 100%; max-width: 500px; }
+.contact-playground { margin: 0; min-width: 0; border: 1px solid var(--border-hover); border-radius: 16px; overflow: hidden; background: #100d0a; box-shadow: 0 20px 60px rgba(0,0,0,.18); }
+.contact-playground-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 18px 20px; border-bottom: 1px solid var(--border-subtle); }
+.contact-playground-header > span:last-child { color: var(--ink-3); font: 12px/1.5 var(--font-jetbrains),monospace; }
+.contact-playground-stage { position: relative; width: 100%; height: clamp(220px, 43svh, 390px); overflow: hidden; }
+.contact-playground-fallback { object-fit: cover; filter: grayscale(1); }
+.is-original .contact-playground-fallback { filter: none; }
+.dither-veil.contact-playground-veil { position: absolute; inset: 0; cursor: crosshair; }
+.contact-playground figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-top: 1px solid var(--border-subtle); color: var(--ink-2); font-size: 14px; line-height: 1.5; }
+.contact-playground figcaption button { border: 1px solid var(--border-hover); border-radius: 999px; background: rgba(237,169,93,.07); color: var(--accent-bright); padding: 8px 12px; font: inherit; cursor: pointer; }
+.contact-playground figcaption button:hover { background: rgba(237,169,93,.14); }
+@media (min-width: 768px) and (max-width: 1023px) {
+  .contact-layout .contact-links { grid-template-columns: 1fr; gap: 8px; }
+  .contact-layout .contact-links > a { justify-self: center; }
+  .contact-layout .contact-text { margin-bottom: 24px; }
+}
+@media (max-width: 767px) {
+  .contact-section { padding: 120px 0 72px; }
+  .contact-layout { grid-template-columns: 1fr; gap: 56px; }
+  .contact-playground { width: 100%; max-width: 500px; margin-inline: auto; }
+  .contact-playground-stage { height: auto; aspect-ratio: 1; }
+}
 /* Pinned chapters own scroll position; native anchoring must not jump to
    a different chapter when collection filters or skill panels change. */
 html { overflow-anchor: none; }

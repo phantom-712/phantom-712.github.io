@@ -1,5 +1,7 @@
 # Ansuman Patra - Portfolio
 
+This portfolio is a heavily inspired adaptation of [Jonathan Jesni's original portfolio](https://jonathanjesni.com). Credit to Jonathan for the original design and animation foundation; this version is personalized with my projects, research, experience, and visual changes.
+
 An interactive 3D developer portfolio. The hero is a scroll-driven WebGL laptop that "boots"
 as you scroll and then dissolves - pixel-for-pixel - into the live Projects section, backed by
 cinematic shader transitions and physics-based interactions.
@@ -15,8 +17,10 @@ cinematic shader transitions and physics-based interactions.
   authored as custom GLSL shaders.
 - **Physics & motion** - a Matter.js "gravity pit" skills cloud, Lenis smooth scrolling, and a
   GSAP + ScrollTrigger timeline choreographing every section boundary.
-- **Interactive typography** - pointer-driven letter movement in the hero, with the normal
-  system cursor and no cursor glow or trail.
+- **Interactive typography & cursor** - the original pointer-driven hero letters, plus a
+  soft yellow Glow Cursor adapted from [React Bits](https://reactbits.dev/animations/glow-cursor).
+- **Interactive finale** - a [React Bits Dither Veil](https://reactbits.dev/animations/dither-veil)
+  reveals my Blender artwork beside the contact links, with a keyboard-accessible reveal button.
 - **Mobile-tuned experience** - phones get a terminal-style boot preloader and a name-split
   scroll hero in place of the WebGL laptop, keeping the entrance cinematic without the GPU cost.
 - **Built to behave** - adaptive DPR, `prefers-reduced-motion` fallbacks, a WebGL-unsupported
@@ -99,3 +103,6 @@ static files. The normal `npm run dev` workflow remains available for local edit
 The public resume is included; the original template resume is excluded from Git
 and the exported site. The original design and animation foundation came from the
 user-supplied Jonathan Jesni portfolio source.
+
+Glow Cursor and Dither Veil are adapted from React Bits by David Haz. Their source
+and license are retained in `components/react-bits/`.
