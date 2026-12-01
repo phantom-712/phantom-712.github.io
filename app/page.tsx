@@ -17,6 +17,7 @@ import Footer from "../components/Footer";
 import ExperienceSection from "../components/ExperienceSection";
 import HeadlineReveal from "../components/HeadlineReveal";
 import HeroSection from "../components/HeroSection";
+import LoadStatusChip from "../components/LoadStatusChip";
 import InViewMount from "../components/InViewMount";
 import PipelineGrid from "../components/PipelineGrid";
 import ScrollVelocitySkew from "../components/ScrollVelocitySkew";
@@ -466,6 +467,7 @@ export default function Home() {
         style={{ position: "fixed", inset: 0, zIndex: 9999, background: "#0D0B09" }}
       />
       <PreLoader onComplete={() => setPreloaderDone(true)} />
+      <LoadStatusChip ready={preloaderDone} />
       <a className="skip-link" href="#main-content">
         Skip to main content
       </a>

@@ -1,7 +1,8 @@
 "use client";
 
 import { PROFILE } from "../lib/data";
-import ContactPlayground from "./ContactPlayground";
+import SiteFeedback from "./SiteFeedback";
+import TerminalBlock from "./TerminalBlock";
 
 import React, { useRef, useState } from "react";
 import gsap from "gsap";
@@ -273,8 +274,11 @@ export default function ContactSection({ animate = true }: ContactSectionProps) 
               <HoverScrambleText text="View Resume ↗" />
             </a>
           </div>
+          <SiteFeedback />
         </div>
-        <ContactPlayground />
+        <div className="contact-terminal" role="region" aria-label="Developer profile code">
+          <TerminalBlock />
+        </div>
       </div>
 
       {/* Retained failure-contract surface; every current mode keeps it hidden. */}

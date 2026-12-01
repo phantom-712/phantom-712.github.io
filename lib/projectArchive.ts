@@ -117,7 +117,7 @@ export const ADDITIONAL_PROJECTS: readonly ArchiveProject[] = [
     id: "school-arcade", title: "School Arcade", subtitle: "Four games at the command line",
     category: "School", format: "Java console application",
     description: "Co-created a Java console arcade in Class 10, bringing rock-paper-scissors, hand cricket, tic-tac-toe, and hangman into a menu-driven program.",
-    proofPoints: ["Uses nested game classes, console input, and menu navigation.", "Includes computer choices, replay loops, and win/loss/draw tracking for rock-paper-scissors.", "A school collaboration with Prateek Swarup Pradhan."],
+    proofPoints: ["Uses nested game classes, console input, and menu navigation.", "Includes computer choices, replay loops, and win/loss/draw tracking for rock-paper-scissors."],
     tech: "Java, Object-Oriented Programming, Console I/O, Game Logic",
     tags: ["Java", "Games", "School Collaboration"],
     github: "https://github.com/phantom-712/arcade",

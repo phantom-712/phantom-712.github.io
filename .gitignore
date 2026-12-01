@@ -27,6 +27,10 @@ test-results/
 
 # debug
 /tmp/
+/.data/
+/.wrangler/
+/feedback/.wrangler/
+/.feedback*.log
 /.preview*.log
 npm-debug.log*
 yarn-debug.log*
