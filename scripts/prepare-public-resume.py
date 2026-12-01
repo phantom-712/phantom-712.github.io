@@ -10,6 +10,7 @@ import fitz
 
 source = root.parents[1] / "resume_winter_intern.pdf"
 target = root / "public/assets/Ansuman_Patra_Resume.pdf"
+report_url = "https://shorturl.at/jA250"
 qa = root / "tmp/pdfs"
 qa.mkdir(parents=True, exist_ok=True)
 original_hash = hashlib.sha256(source.read_bytes()).hexdigest()
@@ -58,6 +59,14 @@ for index, ((text, uri), width) in enumerate(zip(contacts, widths)):
     if index < len(contacts) - 1:
         page.insert_text((x + width, baseline), separator, fontname=font, fontsize=size, color=(0, 0, 0))
     x += width + gap
+# Update the actual GeoNLI report annotation without changing the printed body.
+page = document.reload_page(page)
+report_links = [link for link in page.get_links() if link.get("uri") == "https://shorturl.at/uwArq"]
+assert len(report_links) == 1, "Expected exactly one original GeoNLI report link"
+for link in report_links:
+    link["uri"] = report_url
+    page.update_link(link)
+
 document.save(target, garbage=4, deflate=True)
 document.close()
 
@@ -68,6 +77,8 @@ with fitz.open(target) as result:
     assert "ANSUMAN" in text and "PATRA" in text, "Name heading was altered"
     assert "@AnsumanPatra702" in text
     assert any(link.get("uri") == contacts[-1][1] for link in result[0].get_links())
+    assert any(link.get("uri") == report_url for link in result[0].get_links())
+    assert not any(link.get("uri") == "https://shorturl.at/uwArq" for link in result[0].get_links())
     after = result[0].get_pixmap(matrix=fitz.Matrix(1.6, 1.6), alpha=False)
     after.save(qa / "resume-after.png")
     # Everything below the contact row must render identically.
@@ -76,4 +87,4 @@ with fitz.open(target) as result:
     end = int(48 * 1.6) * before.stride
     assert before.samples[:end] == after.samples[:end], "Name heading changed visually"
 assert hashlib.sha256(source.read_bytes()).hexdigest() == original_hash
-print("PASS: Phone removed from PDF text; X link works; one page; resume body pixel-identical; original file preserved.")
+print("PASS: Phone removed; X and updated GeoNLI report links present; one page; resume body pixel-identical; original file preserved.")

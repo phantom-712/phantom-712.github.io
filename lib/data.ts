@@ -42,7 +42,7 @@ export const FEATURED_PROJECTS = [
     tech: "Qwen3-VL-8B, SAM-3, GSPO, LoRA, PyTorch, OpenCV, FastAPI, Docker",
     tags: ["Vision-Language Models", "Geospatial AI", "Fine-tuning"],
     github: "https://github.com/phantom-712/isro_geonli",
-    links: [{ label: "View Source", href: "https://github.com/phantom-712/isro_geonli" }, { label: "Technical Report", href: "https://shorturl.at/uwArq" }],
+    links: [{ label: "View Source", href: "https://github.com/phantom-712/isro_geonli" }, { label: "Technical Report", href: "https://shorturl.at/jA250" }],
     images: ["/assets/projects/geonli.svg"],
     imageAlts: ["GeoNLI conceptual architecture: satellite imagery and a query feed Qwen3-VL reasoning and SAM-3 grounding, producing answers, captions, and masks. Original explanatory diagram."],
     metric: "Bronze Medal · 0.74 VQA accuracy · 0.61 mIoU",
